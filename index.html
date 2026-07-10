@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Ya calificas para la ciudadanía? | Canton Multiservices</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Poppins:ital@1&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#1a3a52;
+    --navy-deep:#2d3163;
+    --red:#c41e3a;
+    --red-deep:#9b1010;
+    --cream:#f5f0e8;
+    --cream-line: rgba(26,58,82,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Poppins',sans-serif;
+    background:var(--cream);
+    color:var(--navy);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px 16px;
+    line-height:1.5;
+  }
+  .card{
+    width:100%;
+    max-width:480px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 20px 50px rgba(26,58,82,0.15);
+    overflow:hidden;
+    position:relative;
+  }
+  .topbar{
+    height:6px;
+    background:var(--cream-line);
+    position:relative;
+  }
+  .topbar-fill{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,var(--red-deep),var(--red));
+    transition:width .4s ease;
+  }
+  .content{
+    padding:36px 28px 32px;
+  }
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--red-deep);
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px;height:8px;border-radius:50%;
+    background:var(--red);
+    display:inline-block;
+  }
+  h1{
+    font-size:26px;
+    font-weight:800;
+    line-height:1.25;
+    margin:0 0 10px;
+    color:var(--navy-deep);
+  }
+  p.sub{
+    font-size:15px;
+    color:#4a5a68;
+    margin:0 0 24px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    padding:15px 20px;
+    border-radius:12px;
+    border:none;
+    background:var(--navy-deep);
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+    font-weight:600;
+    font-size:15.5px;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease;
+  }
+  .btn:hover{ background:var(--navy); transform:translateY(-1px); }
+  .btn:active{ transform:translateY(0); }
+  .btn.secondary{
+    background:transparent;
+    color:var(--navy-deep);
+    border:1.5px solid var(--cream-line);
+  }
+  .btn.secondary:hover{ background:var(--cream); }
+  .btn.red{ background:var(--red-deep); }
+  .btn.red:hover{ background:var(--red); }
+
+  .question-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:#8a97a3;
+    margin-bottom:10px;
+  }
+  .question-text{
+    font-size:19px;
+    font-weight:600;
+    color:var(--navy-deep);
+    margin:0 0 22px;
+    line-height:1.4;
+  }
+  .options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-bottom:8px;
+  }
+  .opt{
+    text-align:left;
+    padding:15px 16px;
+    border-radius:12px;
+    border:1.5px solid var(--cream-line);
+    background:#fff;
+    font-family:'Poppins',sans-serif;
+    font-size:15px;
+    font-weight:500;
+    color:var(--navy);
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .opt:hover{
+    border-color:var(--red);
+    background:#fff7f6;
+  }
+  .opt.selected{
+    border-color:var(--red-deep);
+    background:#fdeeef;
+    color:var(--red-deep);
+    font-weight:600;
+  }
+  .nav-row{
+    display:flex;
+    gap:10px;
+    margin-top:22px;
+  }
+  .nav-row .btn{ flex:1; }
+  .back-link{
+    background:none;border:none;color:#8a97a3;font-family:'Poppins',sans-serif;
+    font-size:13.5px;cursor:pointer;padding:8px 0;text-decoration:underline;
+  }
+
+  .result-badge{
+    width:56px;height:56px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;margin-bottom:16px;
+  }
+  .badge-go{ background:#e8f3ec; }
+  .badge-wait{ background:#fdf3e3; }
+
+  .result-title{
+    font-size:23px;font-weight:800;color:var(--navy-deep);
+    margin:0 0 10px; line-height:1.3;
+  }
+  .result-text{
+    font-size:14.5px;color:#4a5a68;margin:0 0 20px;
+  }
+  .urgency{
+    background:var(--navy-deep);
+    color:#fff;
+    border-radius:14px;
+    padding:18px 18px;
+    margin-bottom:22px;
+  }
+  .urgency .u-label{
+    font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:#ffb3ba;margin-bottom:6px;
+  }
+  .urgency .u-text{
+    font-size:14px;line-height:1.5;
+  }
+  .urgency b{ color:#fff; }
+
+  .footer-note{
+    text-align:center;
+    font-size:12px;
+    color:#9aa5ae;
+    margin-top:18px;
+    line-height:1.5;
+  }
+  .screen{ display:none; }
+  .screen.active{ display:block; animation:fade .35s ease; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+  .signature{
+    text-align:center;
+    margin-top:6px;
+    font-size:13px;
+    color:var(--navy-deep);
+    font-weight:600;
+  }
+  .signature span{ color:var(--red-deep); }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="topbar"><div class="topbar-fill" id="progressFill"></div></div>
+  <div class="content">
+
+    <!-- INTRO -->
+    <div class="screen active" id="screen-intro">
+      <div class="eyebrow">Guía gratuita</div>
+      <h1>¿Ya calificas para solicitar la ciudadanía?</h1>
+      <p class="sub">Responde 6 preguntas rápidas y descubre en qué punto estás del camino hacia tu ciudadanía americana — antes de que cambien las tarifas de USCIS.</p>
+      <button class="btn red" onclick="goTo(1)">Comenzar el quiz →</button>
+      <p class="footer-note">Toma menos de 1 minuto. Esta guía es informativa y no sustituye una evaluación de tu caso particular.</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="screen" id="screen-1">
+      <div class="question-label">Pregunta 1 de 6</div>
+      <p class="question-text">¿Tienes 18 años o más?</p>
+      <div class="options" data-q="1">
+        <button class="opt" data-value="yes">Sí</button>
+        <button class="opt" data-value="no">No, todavía no</button>
+      </div>
+      <div class="nav-row"><button class="back-link" onclick="goTo(0)">← Volver</button></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="screen" id="screen-2">
+      <div class="question-label">Pregunta 2 de 6</div>
+      <p class="question-text">¿Hace cuánto tienes tu tarjeta de residencia (Green Card)?</p>
+      <div class="options" data-q="2">
+        <button class="opt" data-value="5plus">5 años o más</button>
+        <button class="opt" data-value="3to5married">Entre 3 y 5 años, y estoy casado/a con un ciudadano</button>
+        <button class="opt" data-value="lessthan3">Menos de 3 años</button>
+      </div>
+      <div class="nav-row"><button class="back-link" onclick="goTo(1)">← Volver</button></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="screen" id="screen-3">
+      <div class="question-label">Pregunta 3 de 6</div>
+      <p class="question-text">¿Has vivido en el mismo estado (o distrito de USCIS) durante al menos los últimos 3 meses?</p>
+      <div class="options" data-q="3">
+        <button class="opt" data-value="yes">Sí</button>
+        <button class="opt" data-value="no">No</button>
+      </div>
+      <div class="nav-row"><button class="back-link" onclick="goTo(2)">← Volver</button></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="screen" id="screen-4">
+      <div class="question-label">Pregunta 4 de 6</div>
+      <p class="question-text">¿Has tenido viajes largos fuera de EE.UU. (6 meses o más seguidos) desde que recibiste tu residencia?</p>
+      <div class="options" data-q="4">
+        <button class="opt" data-value="no">No, mi residencia ha sido continua</button>
+        <button class="opt" data-value="yes">Sí, he tenido uno o más viajes largos</button>
+      </div>
+      <div class="nav-row"><button class="back-link" onclick="goTo(3)">← Volver</button></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="screen" id="screen-5">
+      <div class="question-label">Pregunta 5 de 6</div>
+      <p class="question-text">¿Has estado físicamente presente en EE.UU. la mayor parte de estos años (sin viajes frecuentes o prolongados)?</p>
+      <div class="options" data-q="5">
+        <button class="opt" data-value="yes">Sí</button>
+        <button class="opt" data-value="no">No estoy segura/o</button>
+      </div>
+      <div class="nav-row"><button class="back-link" onclick="goTo(4)">← Volver</button></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="screen" id="screen-6">
+      <div class="question-label">Pregunta 6 de 6</div>
+      <p class="question-text">¿Consideras que tienes buen carácter moral? (sin delitos graves ni problemas legales pendientes recientes)</p>
+      <div class="options" data-q="6">
+        <button class="opt" data-value="yes">Sí</button>
+        <button class="opt" data-value="unsure">No estoy seguro/a</button>
+      </div>
+    </div>
+
+    <!-- RESULT: GO -->
+    <div class="screen" id="screen-result-go">
+      <div class="result-badge badge-go">✅</div>
+      <p class="result-title">¡Buenas noticias! Es muy probable que ya califiques.</p>
+      <p class="result-text">Según tus respuestas, cumples con los requisitos generales que USCIS pide para iniciar el proceso de naturalización. Este es un excelente momento para dar el siguiente paso.</p>
+      <div class="urgency">
+        <div class="u-label">Por qué actuar ahora</div>
+        <div class="u-text">El gobierno propuso subir la tarifa del formulario N-400 hasta en un <b>75-80%</b> (de $760 a $1,330 en papel). La propuesta aún está en revisión, así que <b>hoy todavía puedes aplicar al costo actual</b>.</div>
+      </div>
+      <a class="btn red" href="https://wa.me/14079896021" target="_blank" rel="noopener">Escríbeme por WhatsApp 💬</a>
+      <p class="footer-note">Este resultado es orientativo y de carácter general, no constituye asesoría legal ni una evaluación oficial de tu caso.</p>
+    </div>
+
+    <!-- RESULT: WAIT -->
+    <div class="screen" id="screen-result-wait">
+      <div class="result-badge badge-wait">🕊️</div>
+      <p class="result-title">Vas por buen camino, aún hay algunos puntos por confirmar.</p>
+      <p class="result-text">Algunas de tus respuestas sugieren que conviene revisar tu situación con más detalle antes de aplicar — cada caso tiene particularidades que este quiz no puede capturar.</p>
+      <div class="urgency">
+        <div class="u-label">Por qué no esperar para consultarlo</div>
+        <div class="u-text">Con la propuesta de subir la tarifa del N-400 hasta un <b>75-80%</b>, entre más pronto sepas dónde estás parado/a, más margen tienes para decidir con calma y al costo de hoy.</div>
+      </div>
+      <a class="btn red" href="https://wa.me/14079896021" target="_blank" rel="noopener">Escríbeme por WhatsApp 💬</a>
+      <p class="footer-note">Este resultado es orientativo y de carácter general, no constituye asesoría legal ni una evaluación oficial de tu caso.</p>
+    </div>
+
+  </div>
+</div>
+
+<p class="signature">Canton Multiservices <span>LLC</span> · Que ayudar sea siempre nuestra prioridad</p>
+
+<script>
+  const answers = {};
+  const totalQuestions = 6;
+
+  function goTo(step){
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    if(step === 0){
+      document.getElementById('screen-intro').classList.add('active');
+      setProgress(0);
+    } else {
+      const el = document.getElementById('screen-' + step);
+      el.classList.add('active');
+      setProgress(step);
+    }
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function setProgress(step){
+    const pct = Math.round((step/totalQuestions)*100);
+    document.getElementById('progressFill').style.width = pct + '%';
+  }
+
+  document.querySelectorAll('.options').forEach(group => {
+    const qNum = group.getAttribute('data-q');
+    group.querySelectorAll('.opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        group.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        answers['q' + qNum] = btn.getAttribute('data-value');
+
+        setTimeout(() => {
+          const next = parseInt(qNum) + 1;
+          if(next <= totalQuestions){
+            goTo(next);
+          } else {
+            showResult();
+          }
+        }, 300);
+      });
+    });
+  });
+
+  function showResult(){
+    const disqualifiers = [
+      answers.q1 === 'no',
+      answers.q2 === 'lessthan3',
+      answers.q3 === 'no',
+      answers.q4 === 'yes',
+      answers.q5 === 'no',
+      answers.q6 === 'unsure'
+    ];
+    const hasFlag = disqualifiers.some(Boolean);
+
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    if(hasFlag){
+      document.getElementById('screen-result-wait').classList.add('active');
+    } else {
+      document.getElementById('screen-result-go').classList.add('active');
+    }
+    setProgress(totalQuestions);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+</script>
+
+</body>
+</html>
